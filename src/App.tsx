@@ -4,7 +4,8 @@ import { Spinner } from '@patternfly/react-core/dist/dynamic/components/Spinner'
 import NotificationsProvider from '@redhat-cloud-services/frontend-components-notifications/NotificationsProvider';
 import { useAddNotification } from '@redhat-cloud-services/frontend-components-notifications/hooks';
 import { useChrome } from '@redhat-cloud-services/frontend-components/useChrome';
-import { IntlMessagesProvider, useChromeLocale } from './shared/i18n';
+import { useChromeLocale } from '@redhat-cloud-services/frontend-components/useChromeLocale';
+import { IntlMessagesProvider } from './shared/i18n';
 
 import ErrorBoundary from './Components/ErrorBoundary';
 import Routing from './Routing';
@@ -58,7 +59,7 @@ const AppWithServices = () => {
 
 const App = () => {
   const { updateDocumentTitle } = useChrome();
-  const locale = useChromeLocale();
+  const locale = useChromeLocale() ?? 'en';
 
   useEffect(() => {
     updateDocumentTitle('Platform Settings');
